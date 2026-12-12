@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>通立汽車維修保養廠｜台北中山區汽車保養維修</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,300..800;125,500&amp;family=Noto+Sans+TC:wght@300..900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c71325;
+      --icon-red: #ff5360;
+      --ink: #0b0809;
+      --paper: #ededed;
+      --muted: #d0c9ca;
+      --border: #4d3337;
+      --content: 1200px;
+      --phone-bar: calc(69px + env(safe-area-inset-bottom, 0px));
+      --cut: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font: 16px/1.65 Archivo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
+    h1, h2, h3 {
+      font-family: Archivo, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 500;
+      font-stretch: 125%;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    h2 { font-size: 21.13px; line-height: 1.05; letter-spacing: .16em; }
+    h3 { font-size: 18px; line-height: 1.15; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--paper); outline-offset: 5px; }
+    [id] { scroll-margin-top: 12px; }
+    .wrap { width: min(var(--content), calc(100% - 36px)); margin-inline: auto; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .section { padding-block: 68px; }
+    .section-title { margin-bottom: 30px; }
+    .center .section-title, .actions { text-align: center; }
+    .actions { margin-top: 28px; }
+    .icon {
+      flex: none;
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .button {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 11px 26px;
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      line-height: 1.25;
+      text-transform: uppercase;
+      text-decoration: none;
+      filter: drop-shadow(0 2px 5px #000a) drop-shadow(0 0 3px #d6505f53);
+    }
+    .button::before, .button::after { position: absolute; z-index: -1; content: ""; clip-path: var(--cut); }
+    .button::before { inset: 0; background: linear-gradient(150deg, #fb6170, #792b37 62%, #d55364); }
+    .button::after { inset: 2px; background: linear-gradient(157deg, #d81c2e, #960d1c); }
+    .button:hover::before { background: #ff8490; }
+    .button:hover::after { background: linear-gradient(157deg, #b61224, #790e1d); }
+    .button:active::after { background: #730d19; }
+    .button--outline::before { background: linear-gradient(155deg, #a87980, #631e28 70%, #ca4d5e); }
+    .button--outline::after { background: #100e10; }
+
+    .site-header { position: relative; z-index: 3; background: #100d0e; border-bottom: 1px solid #412a2c; }
+    .header-details { display: none; }
+    .header-inner { display: flex; min-height: 59px; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; text-decoration: none; white-space: nowrap; }
+    .brand strong {
+      padding: 0 8px 2px;
+      background: linear-gradient(150deg, #cf192b, #900d1b);
+      clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%);
+      font-size: 1.48rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+    .brand span { font-size: .77rem; font-weight: 800; letter-spacing: .04em; }
+    .menu-toggle {
+      display: grid;
+      width: 46px;
+      min-height: 46px;
+      place-content: center;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .menu-toggle[aria-expanded="true"], .menu-toggle:hover { color: #ff6574; }
+    .menu-toggle .icon { width: 29px; height: 29px; }
+    .nav { display: none; position: absolute; inset: 100% 0 auto; padding: 8px 18px 16px; background: #110d0f; border-bottom: 2px solid var(--red); }
+    .nav.is-open { display: flex; flex-direction: column; }
+    .nav-links { display: flex; flex-direction: column; }
+    .nav-links a, .header-phone { display: flex; min-height: 46px; align-items: center; text-decoration: none; font-size: .92rem; font-weight: 700; }
+    .nav-links a { border-bottom: 1px solid #3a292d; }
+    .nav-links a:hover, .header-phone:hover, .site-footer a:not(.button):hover { color: #ff6574; }
+    .header-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+
+    .hero {
+      background: radial-gradient(ellipse at 63% 46%, #25191b, #120e10 48%, #080607 92%);
+    }
+    .hero-inner { display: grid; gap: 30px; align-items: center; padding-block: 54px 52px; }
+    .hero-sign {
+      justify-self: center;
+      width: min(100%, 780px);
+      padding: 5px;
+      border: 1px solid #9c656b;
+      background: #120d0e;
+      box-shadow: 0 0 32px #d226333a, 0 14px 40px #0009;
+    }
+    .hero-sign img { width: 100%; height: auto; }
+    .hero-content { text-align: center; }
+    .hero h1 { font-size: 28px; line-height: 1.09; text-shadow: 0 2px 14px #000; }
+    .hero h1 span { display: block; }
+    .hero h1 .h1-sub { margin-top: 22px; color: var(--icon-red); font-size: 22px; line-height: 1.07; letter-spacing: .08em; }
+    .hero p { max-width: 35ch; margin: 14px auto 23px; color: var(--muted); font-size: .93rem; font-weight: 500; }
+    .hero p span { display: inline-block; }
+    .hero .button { min-width: 176px; }
+
+    .advantages, .services {
+      --tile-image: url("img/hex-tiles.webp");
+      background-color: #090607;
+      background-image:
+        radial-gradient(ellipse at 55% 48%, transparent 24%, #09060770 78%, #090607d9 100%),
+        linear-gradient(180deg, #090607 0%, transparent 24% 73%, #090607 100%),
+        var(--tile-image);
+      background-position: center;
+      background-size: cover;
+    }
+    .section.advantages {
+      --tile-image: url("img/hex-tiles-compact.webp");
+      padding-block: 60px 64px;
+    }
+    .advantages .section-title { margin-bottom: 34px; }
+    .advantages .grid { max-width: 340px; margin-inline: auto; gap: 24px; }
+    .advantage { text-align: left; }
+    .advantage-heading { display: flex; align-items: center; min-height: 87px; }
+    .advantage h3 { line-height: 1; }
+    .advantage-badge {
+      display: grid;
+      place-items: center;
+      flex: none;
+      position: relative;
+      width: 80px;
+      height: 87px;
+      color: #ededed;
+      filter: drop-shadow(0 0 5px #d11628a6);
+    }
+    .advantage-badge::before, .advantage-badge::after {
+      position: absolute;
+      z-index: -1;
+      width: 54px;
+      height: 62px;
+      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      background: linear-gradient(145deg, #a51f2b, #440f15 53%, #7c1821);
+      content: "";
+    }
+    .advantage-badge::after { width: 50px; height: 58px; background: linear-gradient(155deg, #272528, #0d0a0b 75%); }
+    .advantage-badge .icon { width: 32px; height: 32px; stroke-width: 1.4; }
+    .advantage p { padding-inline: 12px 6px; color: #a5a5a5; font-size: 20px; font-weight: 300; line-height: 25px; }
+
+    .reviews { background: radial-gradient(ellipse at 51% 42%, #171113, #0b0809 78%); }
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border: 1px solid #6a2530;
+      border-radius: 7px;
+      background: linear-gradient(158deg, #171114, #222226);
+      text-align: left;
+    }
+    .quote-mark { display: block; height: 40px; color: #f63a4a; font: 800 66px/.96 Archivo, sans-serif; }
+    .review-card blockquote { flex: 1; font-size: .97rem; }
+    .review-card figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 13px;
+      margin-top: 17px;
+      padding-top: 13px;
+      border-top: 1px solid #ffffff25;
+      color: #fff;
+      font-weight: 800;
+    }
+    .review-card figcaption small { align-self: center; color: var(--muted); font-weight: 500; }
+
+    .section.services {
+      padding-block: 63px 57px;
+      background-position: center, center, 60% center;
+      background-image:
+        radial-gradient(ellipse at 50% 44%, transparent 35%, #090607a0 100%),
+        linear-gradient(180deg, #090607 0%, transparent 18% 82%, #090607 100%),
+        var(--tile-image);
+    }
+    .services .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .service {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 228px;
+      flex-direction: column;
+      justify-content: end;
+      overflow: hidden;
+      padding: 12px;
+      border: 1px solid #bebebe80;
+      border-radius: 10px;
+      box-shadow: 0 0 17px -2px #000b;
+      background: #1b1718;
+      text-align: left;
+    }
+    .service img, .service::before { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    .service img { object-fit: cover; object-position: center 52%; filter: saturate(.84); }
+    .service--tires img { object-position: center 70%; }
+    .service::before {
+      z-index: 0;
+      content: "";
+      background: linear-gradient(180deg, transparent, #110c0d44 32%, #0b090bf5 87%, #0b090b);
+    }
+    .service h3, .service p { position: relative; }
+    .service h3 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      color: #d1cdcd;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 25px;
+    }
+    .service .icon { width: 18px; height: 18px; color: var(--icon-red); }
+    .service p { color: var(--muted); font-size: .88rem; line-height: 1.55; }
+
+    .visit { background: radial-gradient(ellipse at 18% 43%, #201519, transparent 65%), var(--ink); }
+    .visit-info { grid-row: 1; }
+    .visit-info dt { color: #ff7884; font-size: .88rem; font-weight: 800; }
+    .visit-info dd { margin: 3px 0 15px; }
+    .storefront img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      object-fit: cover;
+      object-position: 50% 39%;
+      border: 1px solid var(--border);
+    }
+    .storefront figcaption { margin-top: 5px; color: var(--muted); font-size: .76rem; }
+    .map { display: block; width: 100%; min-height: 288px; border: 1px solid #5f3a40; background: #1a1517; }
+
+    .contact {
+      padding-block: 50px;
+      background: radial-gradient(ellipse at 24% 48%, #241518, #0b0809 80%);
+    }
+    .contact-main, .placeholder {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 23px;
+      border: 1px solid #66323a;
+      border-radius: 7px;
+    }
+    .contact-main {
+      background: linear-gradient(110deg, #a5091bec, #710f1ab8),
+        url("img/chassis.webp") center / cover;
+    }
+    .contact .section-title { margin-bottom: 15px; }
+    .contact h2, .contact h3 { font-size: 20.57px; line-height: 1.15; }
+    .contact .button::after { background: #160d10; }
+    .contact .button:hover::after { background: #3c1018; }
+    .placeholder { background: linear-gradient(150deg, #28151b, #121012 75%); }
+    .placeholder p { margin-top: 5px; color: var(--muted); }
+
+    .site-footer {
+      padding-block: 34px calc(20px + var(--phone-bar));
+      background: radial-gradient(ellipse at 42% 0%, #191114, #080607 78%);
+    }
+    .footer-grid { display: grid; justify-items: center; gap: 15px; }
+    .footer-grid address { display: grid; gap: 3px; font-style: normal; text-align: center; }
+    .footer-grid address a, .footer-nav a { text-decoration: none; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 700; }
+    .credits { margin-top: 27px; padding-top: 16px; border-top: 1px solid #745059; color: var(--muted); font-size: .77rem; }
+    .credits p + p { margin-top: 5px; }
+    .phone-bar {
+      position: fixed;
+      z-index: 2;
+      inset: auto 0 0;
+      min-height: var(--phone-bar);
+      padding: 9px 18px calc(9px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid #66313b;
+      background: #0e0b0cf7;
+    }
+    .phone-bar .button { width: 100%; }
+
+    /* ===== 斷點：螢幕寬度 900 像素以上換成電腦版（Ted 可以改這個數字試試看） ===== */
+    @media (min-width: 900px) {
+      .wrap { width: min(var(--content), calc(100% - 80px)); }
+      .grid { gap: 22px; }
+      .section { padding-block: 90px; }
+      h2 { font-size: 32.4px; }
+      .section-title { margin-bottom: 37px; }
+      .header-details { display: block; border-bottom: 1px solid #3a272b; background: #171214; }
+      .header-details .wrap { display: flex; align-items: center; gap: 36px; min-height: 34px; }
+      .header-details a { color: var(--muted); text-decoration: none; font-size: .78rem; font-weight: 700; letter-spacing: .04em; }
+      .header-details a:hover { color: #fff; }
+      .header-inner { min-height: 60px; }
+      .menu-toggle, .phone-bar, .header-phone { display: none; }
+      .nav, .nav.is-open { display: flex; flex: 1; flex-direction: row; position: static; justify-content: end; align-items: center; gap: 26px; padding: 0; border: 0; background: transparent; }
+      .nav-links { flex-direction: row; gap: 21px; }
+      .nav-links a { border: 0; white-space: nowrap; }
+      .header-actions { margin-top: 0; white-space: nowrap; }
+      .header-actions .button { min-height: 42px; padding-inline: 20px; }
+
+      .hero-inner { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); min-height: 533px; gap: 35px; padding-block: 70px; }
+      .hero-content { grid-column: 1; grid-row: 1; text-align: left; }
+      .hero h1 { font-size: 38.6px; }
+      .hero h1 .h1-sub { margin-top: 10px; font-size: 26.2px; }
+      .hero p { margin-inline: 0; margin-block: 18px 27px; }
+      .hero-sign { grid-column: 2; grid-row: 1; }
+
+      .advantages .grid, .services .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .section.advantages { --tile-image: url("img/hex-tiles.webp"); }
+      .advantages .section-title { margin-bottom: 54px; }
+      .advantages .grid { max-width: none; gap: 0; }
+      .advantage { padding-inline: 15px; }
+      .advantage-heading { min-height: 70px; }
+      .advantage h3 { font-size: 20px; }
+      .advantage-badge { width: 64px; height: 70px; }
+      .advantage-badge::before { width: 44px; height: 50px; }
+      .advantage-badge::after { width: 40px; height: 46px; }
+      .advantage-badge .icon { width: 26px; height: 26px; }
+      .reviews .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; margin-inline: auto; }
+      .review-card { padding: 29px; }
+      .services .grid { gap: 24px; }
+      .service { min-height: 310px; padding: 23px; }
+      .service p { font-size: 1rem; }
+      .service .icon { width: 21px; height: 21px; }
+      .visit .grid { grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); gap: 24px 46px; align-items: start; }
+      .visit-info { grid-column: 2; grid-row: 1; }
+      .storefront { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+      .map { grid-column: 2; height: 242px; min-height: 0; }
+      .contact .grid { grid-template-columns: minmax(0, 1fr); }
+      .contact-main, .placeholder { min-height: 175px; padding: 24px; }
+      .contact h2, .contact h3 { font-size: 23.1px; }
+      .footer-grid { grid-template-columns: 1.2fr 1fr auto auto; align-items: center; justify-items: start; gap: 28px; }
+      .footer-grid address { text-align: left; }
+      .site-footer { padding-bottom: 22px; }
+    }
+
+    /* ===== 第六版：照抄參考站背景與評論框（老闆 674、678；Ted 664、666、676） ===== */
+    .advantages, .section.advantages { --tile-image: url("img/ref/adv-bg.webp"); }
+    .section.services { --tile-image: url("img/ref/svc-bg.webp"); }
+    .advantages, .services { background-size: cover; }
+    .reviews {
+      background: #000 url("img/ref/rev-bg-m.webp") center top / cover no-repeat;
+      padding-top: 120px;
+    }
+    .reviews .section-title {
+      font-size: clamp(2.4rem, 8vw, 4.6rem); font-weight: 900; letter-spacing: .18em;
+      background: linear-gradient(180deg, #f2f2f2 0%, #b9b9b9 45%, #5e5e5e 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: none; margin-bottom: 44px;
+    }
+    .review-card {
+      border: 0; border-radius: 10px;
+      box-shadow: 0 0 10px -2px #e51320;
+      background: linear-gradient(180deg, #090404 0%, #1f1f24 100%);
+      padding: 41px 33px;
+    }
+    .quote-mark { width: 30px; height: 23px; margin-bottom: 16px; background: url("img/ref/quotes-thin.svg") center / contain no-repeat; color: transparent; font-size: 0; opacity: .9; }
+    .review-card blockquote { color: #a5a5a5; font-size: 1.05rem; line-height: 1.6; }
+    .review-card figcaption {
+      border-top: 0; padding-top: 0; margin-top: 27px; align-items: center;
+      font-family: Archivo, "Noto Sans TC", sans-serif; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .review-card figcaption small { display: none; }
+    .stars { color: #e51320; letter-spacing: 2px; font-size: 1.05rem; }
+    .hero { background: linear-gradient(100deg, #0b0809 5%, #10090bd9 32%, #170a0c81 70%, #090708bd), url("img/workshop.webp") center 47% / cover; }
+    .advantages .section-title { font-size: clamp(1.6rem, 5vw, 2.025rem); font-weight: 500; color: #ededed; letter-spacing: .18em; }
+    .services .section-title {
+      font-size: clamp(2.4rem, 8vw, 4.6rem); font-weight: 900; letter-spacing: .18em;
+      background: linear-gradient(180deg, #f2f2f2 0%, #b9b9b9 45%, #5e5e5e 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 44px;
+    }
+    .site-footer { background: #080607 url("img/ref/foot-bg.webp") center top / cover no-repeat; }
+    @media (min-width: 900px) {
+      .reviews { background-image: url("img/ref/rev-bg.webp"); padding-top: 197px; }
+      .review-card { padding: 41px 47px 41px 33px; }
+      .advantages .grid { row-gap: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="header-details">
+      <div class="wrap">
+        <a href="#visit">台北市中山區渭水路 54 號</a>
+        <a href="#visit">週一至週六 08:00–18:30</a>
+        <a href="tel:0227110939">02-2711-0939</a>
+      </div>
+    </div>
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="通立汽車維修保養廠首頁"><strong>通立</strong><span>汽車維修保養廠</span></a>
+      <button class="menu-toggle" type="button" aria-label="選單" aria-expanded="false" aria-controls="main-nav">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="主要選單">
+        <div class="nav-links">
+          <a href="#home">首頁</a>
+          <a href="#services">服務</a>
+          <a href="#reviews">評價</a>
+          <a href="#contact">聯絡</a>
+        </div>
+        <div class="header-actions">
+          <a class="header-phone" href="tel:0227110939">02-2711-0939</a>
+          <a class="button" href="tel:0227110939">打電話預約</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <figure class="hero-sign">
+          <img src="storefront_sign.jpg" alt="通立汽車維修保養廠招牌" width="1800" height="316" fetchpriority="high">
+        </figure>
+        <div class="hero-content">
+          <h1 id="hero-title">老字號的手藝，<span>市中心的便利。</span><span class="h1-sub">等候即修，不必留車</span></h1>
+          <p><span>台北中山區・</span><span>快速保養・</span><span>引擎電機・</span><span>冷氣・</span><span>輪胎・</span><span>底盤・</span><span>鈑金</span></p>
+          <a class="button" href="tel:0227110939">打電話預約
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section advantages center" aria-labelledby="advantages-title">
+      <div class="wrap">
+        <h2 class="section-title" id="advantages-title">為什麼選通立</h2>
+        <div class="grid">
+          <article class="advantage">
+            <div class="advantage-heading">
+              <span class="advantage-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>
+              <h3>老闆親切，服務熱心</h3>
+            </div>
+            <p>老闆和師傅態度親切，有問題都耐心說明清楚。</p>
+          </article>
+          <article class="advantage">
+            <div class="advantage-heading">
+              <span class="advantage-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/></svg></span>
+              <h3>價格實在，不亂開價</h3>
+            </div>
+            <p>收費公道不灌水，零件還能用就不叫你換。</p>
+          </article>
+          <article class="advantage">
+            <div class="advantage-heading">
+              <span class="advantage-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4a6 6 0 0 1-7 8.5L6 20a2 2 0 0 1-3-3l7.5-7A6 6 0 0 1 19 3l-4 4 2 2z"/></svg></span>
+              <h3>技術專業，經驗老到</h3>
+            </div>
+            <p>師傅細心仔細，找出真正的病因，不亂換總成。</p>
+          </article>
+          <article class="advantage">
+            <div class="advantage-heading">
+              <span class="advantage-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></span>
+              <h3>維修迅速，等候即修</h3>
+            </div>
+            <p>補胎、保養、換零件都快，等一下就能開走。</p>
+          </article>
+          <article class="advantage">
+            <div class="advantage-heading">
+              <span class="advantage-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg></span>
+              <h3>臨時狀況，就近救援</h3>
+            </div>
+            <p>胎壓燈亮、輪胎扎釘，開過來馬上幫你處理。</p>
+          </article>
+          <article class="advantage">
+            <div class="advantage-heading">
+              <span class="advantage-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6v10H3zM8 20v-8h8v8M8 16h8"/></svg></span>
+              <h3>值得信賴的老字號</h3>
+            </div>
+            <p>老客人固定回來保養，還推薦親朋好友。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews center" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <h2 class="section-title" id="reviews-title">客人評價</h2>
+        <div class="grid">
+          <figure class="review-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>很不錯，老闆親切有實力。找引擎異音會使用切 partition 的方式迅速找出病因，更換零件速度也非常快不用留車</blockquote>
+            <figcaption>蘇先生 <span class="stars" aria-label="五顆星">★★★★★</span><small>Google 評論</small></figcaption>
+          </figure>
+          <figure class="review-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>一大早詢問修理菱利車種，師傅們的幽默中也不忘細心檢修車子問題，半天就幫我處理好，終於讓我不用繼續三溫暖了，大推！</blockquote>
+            <figcaption>清風 <span class="stars" aria-label="五顆星">★★★★★</span><small>Google 評論</small></figcaption>
+          </figure>
+          <figure class="review-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>多年來個人都在這邊維護保養汽車，也陸陸續續介紹給好幾個朋友，大家也都覺得服務用心，價格實在。<br><br>負責人通哥與團隊努力打拼，態度親切，服務多元，技術一流，具有良好的口碑，生意很好，看來客戶們都很認同吧！</blockquote>
+            <figcaption>Alex <span class="stars" aria-label="五顆星">★★★★★</span><small>Google 評論</small></figcaption>
+          </figure>
+          <figure class="review-card">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>那晚警覺輪胎有異狀，從 Google Map 搜尋離我最近的修車廠，接近店家休息時刻到達，但還是很親切熱心的幫我處理，真是感謝</blockquote>
+            <figcaption>岑先生 <span class="stars" aria-label="五顆星">★★★★★</span><small>Google 評論</small></figcaption>
+          </figure>
+        </div>
+        <div class="actions">
+          <a class="button button--outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%80%9A%E7%AB%8B%E6%B1%BD%E8%BB%8A%E7%B6%AD%E4%BF%AE%E4%BF%9D%E9%A4%8A%E5%BB%A0%20%E5%8F%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B8%AD%E6%B0%B4%E8%B7%AF54%E8%99%9F">到 Google 地圖看更多評論 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services center" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 class="section-title" id="services-title">服務</h2>
+        <div class="grid">
+          <article class="service">
+            <img src="img/oil.webp" alt="">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11zM9 15a3 3 0 0 0 3 3"/></svg>快速保養</h3>
+            <p>機油、濾芯定期更換，師傅會順便告訴你車子哪裡要注意。</p>
+          </article>
+          <article class="service">
+            <img src="img/engine.webp" alt="">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v8m0-4h3m0-5h4l2-2h5l3 3v2h3v6h-3v2H9l-4-4zm5-5h6m-3 0v3"/></svg>引擎電機</h3>
+            <p>引擎異音快速找出病因，零件當場更換。</p>
+          </article>
+          <article class="service">
+            <img src="img/ac.webp" alt="">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4m15 8-4 2 1 4M3 13l4 2-1 4m15-8-4-2 1-4"/></svg>冷氣</h3>
+            <p>不冷、有怪味都能修。</p>
+          </article>
+          <article class="service service--tires">
+            <img src="img/tires.webp" alt="">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 4-3m-4 3v5m0-5L8 9"/></svg>輪胎</h3>
+            <p>補胎、換胎，胎壓燈亮免費檢查。</p>
+          </article>
+          <article class="service">
+            <img src="img/chassis.webp" alt="">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-3 0v3m-4 1h8l-8 3 8 2-8 3 8 2H8m4 0v4m-3 0h6"/></svg>底盤</h3>
+            <p>師傅細心檢查懸吊、煞車與底盤異狀。</p>
+          </article>
+          <article class="service">
+            <img src="img/body.webp" alt="">
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 10 2-5h10l2 5m-16 1 2-1h14l2 1v7H3zm2 7v2m14-2v2M6 14h2m8 0h2"/></svg>鈑金</h3>
+            <p>車身刮傷、凹陷都能處理。</p>
+          </article>
+        </div>
+        <div class="actions"><a class="button" href="tel:0227110939">打電話預約
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </a></div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <div class="grid">
+          <figure class="storefront">
+            <img src="storefront.jpg" alt="通立汽車維修保養廠店面" width="589" height="737">
+            <figcaption>照片：Google 地圖網友 Alex Camry Tsai</figcaption>
+          </figure>
+          <div class="visit-info">
+            <h2 class="section-title" id="visit-title">歡迎來店</h2>
+            <dl>
+              <dt>地址</dt>
+              <dd>台北市中山區渭水路 54 號</dd>
+              <dt>營業時間</dt>
+              <dd>週一至週六 08:00–18:30<br>週日休息</dd>
+            </dl>
+            <a class="button button--outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%80%9A%E7%AB%8B%E6%B1%BD%E8%BB%8A%E7%B6%AD%E4%BF%AE%E4%BF%9D%E9%A4%8A%E5%BB%A0%20%E5%8F%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B8%AD%E6%B0%B4%E8%B7%AF54%E8%99%9F">在 Google 地圖開啟 ↗</a>
+          </div>
+          <iframe class="map" title="台北市中山區渭水路 54 號的 Google 地圖" src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E6%B8%AD%E6%B0%B4%E8%B7%AF54%E8%99%9F&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap grid">
+        <div class="contact-main">
+          <h2 class="section-title" id="contact-title">有問題嗎？聯絡我們</h2>
+          <a class="button button--outline" href="tel:0227110939">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3v2a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z"/></svg>
+            02-2711-0939
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <a class="brand" href="#home" aria-label="通立汽車維修保養廠首頁"><strong>通立</strong><span>汽車維修保養廠</span></a>
+        <address>
+          <a href="#visit">台北市中山區渭水路 54 號</a>
+          <a href="tel:0227110939">02-2711-0939</a>
+        </address>
+        <nav class="footer-nav" aria-label="頁尾選單">
+          <a href="#services">服務</a><a href="#reviews">評價</a><a href="#visit">來店</a>
+        </nav>
+        <a class="button" href="tel:0227110939">打電話預約</a>
+      </div>
+      <div class="credits">
+        <p>照片攝影師：Artem Podrez、Erik Mclean、Anastasia Shuraeva、Mike Bird、Mattia Linari、Enis Yavuz、Imtiaz Ahmed、Alex Camry Tsai</p>
+        <p>Ted 的網頁練習作品</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="phone-bar">
+    <a class="button" href="tel:0227110939">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3v2a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z"/></svg>
+      撥打電話
+    </a>
+  </div>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#main-nav');
+
+    function setMenuOpen(open) {
+      menuButton.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    }
+
+    menuButton.addEventListener('click', () => {
+      setMenuOpen(menuButton.getAttribute('aria-expanded') === 'false');
+    });
+
+    nav.addEventListener('click', (event) => {
+      const anchor = event.target.closest('.nav-links a');
+      if (anchor && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        const section = document.querySelector(anchor.hash);
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (getComputedStyle(menuButton).display === 'none') setMenuOpen(false);
+    });
+  </script>
+</body>
+</html>
