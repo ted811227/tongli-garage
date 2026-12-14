@@ -89,6 +89,13 @@
 
     .site-header { position: relative; z-index: 3; background: #100d0e; border-bottom: 1px solid #412a2c; }
     .header-details { display: none; }
+    /* 手機版頂端一排：營業時間＋電話（地址放不下，手機版隱藏），小字一行不換行 */
+    @media (max-width: 899.98px) {
+      .header-details { display: block; border-bottom: 1px solid #3a272b; background: #171214; }
+      .header-details .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; white-space: nowrap; overflow: hidden; }
+      .header-details a { color: var(--muted); text-decoration: none; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
+      .header-details a:first-child { display: none; }
+    }
     .header-inner { display: flex; min-height: 59px; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; text-decoration: none; white-space: nowrap; }
     .brand strong {
